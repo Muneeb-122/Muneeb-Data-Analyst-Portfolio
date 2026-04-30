@@ -1,0 +1,1925 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muneeb | Data Analyst Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            navy:   { DEFAULT: '#0f172a', card: '#1e293b', border: '#334155' },
+            indigo: { DEFAULT: '#6366f1', light: '#818cf8', dark: '#4f46e5' },
+            purple: { DEFAULT: '#8b5cf6', light: '#a78bfa' },
+            cyan:   { DEFAULT: '#06b6d4', light: '#22d3ee' },
+          },
+          animation: {
+            float:      'float 6s ease-in-out infinite',
+            floatDelay: 'float 6s ease-in-out 2s infinite',
+            fadeInUp:   'fadeInUp 0.7s ease forwards',
+            pulse2:     'pulse2 2s ease-in-out infinite',
+          },
+          keyframes: {
+            float:    { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+            fadeInUp: { from: { opacity: '0', transform: 'translateY(30px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            pulse2:   { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.5' } },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* â”€â”€ Gradient text â”€â”€ */
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* â”€â”€ Glass card â”€â”€ */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+    }
+
+    /* â”€â”€ Glow effects â”€â”€ */
+    .glow-indigo { box-shadow: 0 0 40px rgba(99, 102, 241, 0.4); }
+    .glow-cyan   { box-shadow: 0 0 40px rgba(6, 182, 212, 0.4); }
+    .glow-purple { box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); }
+
+    /* â”€â”€ Navbar glass â”€â”€ */
+    .navbar-glass {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+    }
+
+    /* â”€â”€ Progress bar â”€â”€ */
+    .progress-bar {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* â”€â”€ Floating badge â”€â”€ */
+    .float-badge {
+      animation: float 6s ease-in-out infinite;
+    }
+    .float-badge-2 {
+      animation: float 6s ease-in-out 2s infinite;
+    }
+    .float-badge-3 {
+      animation: float 6s ease-in-out 4s infinite;
+    }
+
+    /* â”€â”€ Timeline â”€â”€ */
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #6366f1, #8b5cf6, #06b6d4);
+    }
+
+    /* â”€â”€ Scroll fade-in â”€â”€ */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* â”€â”€ Gradient border card â”€â”€ */
+    .gradient-border {
+      position: relative;
+      background: #1e293b;
+      border-radius: 1rem;
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(1rem + 2px);
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+      z-index: -1;
+    }
+
+    /* â”€â”€ Dot rating â”€â”€ */
+    .dot-filled  { background: #6366f1; }
+    .dot-empty   { background: #334155; }
+
+    /* â”€â”€ Tag pill â”€â”€ */
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* â”€â”€ Hero glow ring â”€â”€ */
+    .hero-ring {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+      z-index: -1;
+      animation: pulse2 3s ease-in-out infinite;
+    }
+
+    /* â”€â”€ Section label â”€â”€ */
+    .section-label {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #818cf8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* â”€â”€ Project card top border â”€â”€ */
+    .project-card-a { border-top: 3px solid #6366f1; }
+    .project-card-b { border-top: 3px solid #8b5cf6; }
+    .project-card-c { border-top: 3px solid #06b6d4; }
+    .project-card-d { border-top: 3px solid #10b981; }
+
+    /* â”€â”€ Input focus â”€â”€ */
+    .form-input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* â”€â”€ Scrollbar â”€â”€ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 3px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-18px); }
+    }
+    @keyframes pulse2 {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════════════════════
+       3D ANIMATIONS
+    ══════════════════════════════════════════════ */
+
+    /* Perspective wrapper for tilt cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    /* 3D floating orbs in hero background */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+      animation: orb-float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb-1 { width:18px; height:18px; background:rgba(99,102,241,0.7);  top:20%; left:15%; animation-delay:0s;   animation-duration:7s; }
+    .orb-2 { width:12px; height:12px; background:rgba(139,92,246,0.7);  top:60%; left:80%; animation-delay:1.5s; animation-duration:9s; }
+    .orb-3 { width:22px; height:22px; background:rgba(6,182,212,0.6);   top:75%; left:25%; animation-delay:3s;   animation-duration:6s; }
+    .orb-4 { width:10px; height:10px; background:rgba(99,102,241,0.5);  top:35%; left:70%; animation-delay:2s;   animation-duration:8s; }
+    .orb-5 { width:16px; height:16px; background:rgba(139,92,246,0.5);  top:85%; left:60%; animation-delay:4s;   animation-duration:7s; }
+    .orb-6 { width:8px;  height:8px;  background:rgba(6,182,212,0.8);   top:10%; left:50%; animation-delay:0.5s; animation-duration:10s;}
+    .orb-7 { width:14px; height:14px; background:rgba(99,102,241,0.6);  top:50%; left:40%; animation-delay:2.5s; animation-duration:8s; }
+    .orb-8 { width:20px; height:20px; background:rgba(6,182,212,0.4);   top:90%; left:10%; animation-delay:1s;   animation-duration:11s;}
+
+    @keyframes orb-float {
+      0%   { transform: translateY(0px)   translateX(0px)   scale(1);   opacity:0.6; }
+      25%  { transform: translateY(-30px) translateX(15px)  scale(1.1); opacity:1;   }
+      50%  { transform: translateY(-15px) translateX(-10px) scale(0.9); opacity:0.7; }
+      75%  { transform: translateY(-40px) translateX(20px)  scale(1.05);opacity:0.9; }
+      100% { transform: translateY(0px)   translateX(0px)   scale(1);   opacity:0.6; }
+    }
+
+    /* Rotating 3D ring around profile image */
+    .ring-3d-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .ring-3d {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: linear-gradient(#0f172a, #0f172a) padding-box,
+                  linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4, #6366f1) border-box;
+      animation: ring-spin 6s linear infinite;
+    }
+    .ring-3d-2 {
+      position: absolute;
+      inset: -36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: linear-gradient(#0f172a, #0f172a) padding-box,
+                  linear-gradient(225deg, #06b6d4, #6366f1, #8b5cf6, #06b6d4) border-box;
+      animation: ring-spin 10s linear infinite reverse;
+      opacity: 0.5;
+    }
+    @keyframes ring-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* 3D flip on skill cards */
+    .flip-container {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flip-container:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2));
+      border-radius: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* 3D section entrance */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(40px) rotateX(8deg);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform-origin: top center;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+
+    /* Floating 3D data cards in hero */
+    .data-card-3d {
+      animation: data-float 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .data-card-3d:nth-child(2) { animation-delay: 1.5s; }
+    .data-card-3d:nth-child(3) { animation-delay: 3s; }
+    @keyframes data-float {
+      0%,100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+      33%     { transform: translateY(-12px) rotateX(5deg) rotateY(-3deg); }
+      66%     { transform: translateY(-6px) rotateX(-3deg) rotateY(5deg); }
+    }
+
+    /* Glowing border pulse on project cards */
+    .project-glow {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-glow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(139,92,246,0.05));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .project-glow:hover::after { opacity: 1; }
+    .project-glow:hover {
+      transform: translateY(-8px) rotateX(2deg);
+      box-shadow: 0 30px 60px rgba(99,102,241,0.25), 0 0 0 1px rgba(99,102,241,0.2);
+    }
+
+    /* 3D text depth on hero heading */
+    .text-3d {
+      text-shadow:
+        1px 1px 0 rgba(99,102,241,0.3),
+        2px 2px 0 rgba(99,102,241,0.2),
+        3px 3px 0 rgba(99,102,241,0.1);
+    }
+
+    /* Morphing background blob */
+    .blob-morph {
+      animation: blob-anim 12s ease-in-out infinite;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    @keyframes blob-anim {
+      0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+      25%     { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(90deg) scale(1.05); }
+      50%     { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; transform: rotate(180deg) scale(0.95); }
+      75%     { border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%; transform: rotate(270deg) scale(1.02); }
+    }
+
+    /* Shimmer effect on cards */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer-move 4s ease-in-out infinite;
+    }
+    @keyframes shimmer-move {
+      0%   { left: -100%; }
+      50%  { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* Counter number animation */
+    .stat-num {
+      display: inline-block;
+      animation: count-bounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes count-bounce {
+      from { transform: scale(0) rotateX(90deg); opacity:0; }
+      to   { transform: scale(1) rotateX(0deg);  opacity:1; }
+    }
+
+    /* Typewriter cursor */
+    .typewriter::after {
+      content: '|';
+      animation: blink 0.8s step-end infinite;
+      color: #6366f1;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50%     { opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     NAVBAR
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="text-2xl font-black gradient-text tracking-tight">Muneeb.</a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#about"      class="text-slate-300 hover:text-indigo-400 transition-colors font-medium text-sm">About</a></li>
+      <li><a href="#skills"     class="text-slate-300 hover:text-indigo-400 transition-colors font-medium text-sm">Skills</a></li>
+      <li><a href="#projects"   class="text-slate-300 hover:text-indigo-400 transition-colors font-medium text-sm">Projects</a></li>
+      <li><a href="#experience" class="text-slate-300 hover:text-indigo-400 transition-colors font-medium text-sm">Experience</a></li>
+      <li><a href="#education"  class="text-slate-300 hover:text-indigo-400 transition-colors font-medium text-sm">Education</a></li>
+      <li>
+        <a href="#contact"
+           class="px-5 py-2 rounded-full text-sm font-semibold text-white"
+           style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+          Contact
+        </a>
+      </li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button id="menuBtn" class="md:hidden text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden navbar-glass border-t border-slate-700/50">
+    <ul class="flex flex-col px-6 py-4 gap-4">
+      <li><a href="#about"      class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">About</a></li>
+      <li><a href="#skills"     class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">Skills</a></li>
+      <li><a href="#projects"   class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">Projects</a></li>
+      <li><a href="#experience" class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">Experience</a></li>
+      <li><a href="#education"  class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">Education</a></li>
+      <li><a href="#contact"    class="mobile-link block text-slate-300 hover:text-indigo-400 transition-colors font-medium">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     HERO
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden" style="padding-top: 40px;">
+
+  <!-- Background blobs -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="blob-morph absolute top-1/4 left-1/4 w-96 h-96 opacity-10 blur-3xl"
+         style="background: radial-gradient(circle, #6366f1, transparent);"></div>
+    <div class="blob-morph absolute bottom-1/4 right-1/4 w-80 h-80 opacity-10 blur-3xl"
+         style="background: radial-gradient(circle, #06b6d4, transparent); animation-delay:4s;"></div>
+    <div class="blob-morph absolute top-1/2 right-1/3 w-64 h-64 opacity-8 blur-3xl"
+         style="background: radial-gradient(circle, #8b5cf6, transparent); animation-delay:8s;"></div>
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="orb orb-6"></div>
+    <div class="orb orb-7"></div>
+    <div class="orb orb-8"></div>
+  </div>
+
+  <!-- Grid pattern overlay -->
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: linear-gradient(rgba(99,102,241,0.3) 1px, transparent 1px),
+                                 linear-gradient(90deg, rgba(99,102,241,0.3) 1px, transparent 1px);
+              background-size: 60px 60px;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 py-10 w-full">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+
+      <!-- Left: Text -->
+      <div class="flex-1 text-center lg:text-left" style="animation: fadeInUp 0.8s ease forwards;">
+        <div class="section-label mb-4">
+          <i class="fa-solid fa-chart-line mr-2"></i>Data Analyst
+        </div>
+
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-4">
+          Hi, I'm <span class="gradient-text">Muneeb</span>
+        </h1>
+
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-300 mb-4">
+          <span class="gradient-text">Data Analyst</span>
+        </h2>
+
+        <p class="text-lg md:text-xl text-slate-400 font-medium mb-4 italic">
+          "Turning Data into Actionable Insights"
+        </p>
+
+        <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+          Passionate data analyst with expertise in transforming complex datasets into clear, compelling stories.
+          I specialize in Python, SQL, and Power BI to help businesses make smarter, data-driven decisions.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+          <a href="#projects"
+             class="px-8 py-3.5 rounded-full font-semibold text-white text-base transition-all duration-300 hover:scale-105 hover:shadow-lg"
+             style="background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 4px 20px rgba(99,102,241,0.4);">
+            <i class="fa-solid fa-briefcase mr-2"></i>View My Work
+          </a>
+          <a href="#contact"
+             class="px-8 py-3.5 rounded-full font-semibold text-indigo-400 text-base border-2 border-indigo-500/50 hover:border-indigo-400 hover:bg-indigo-500/10 transition-all duration-300">
+            <i class="fa-solid fa-envelope mr-2"></i>Get In Touch
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-8 justify-center lg:justify-start">
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text stat-count" data-target="15">15+</div>
+            <div class="text-slate-400 text-sm font-medium mt-1">Projects</div>
+          </div>
+          <div class="w-px bg-slate-700"></div>
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text stat-count" data-target="5">5+</div>
+            <div class="text-slate-400 text-sm font-medium mt-1">Tools</div>
+          </div>
+          <div class="w-px bg-slate-700"></div>
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text stat-count" data-target="2">2+</div>
+            <div class="text-slate-400 text-sm font-medium mt-1">Years Exp.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Profile image + badges -->
+      <div class="flex-1 flex justify-center items-center relative" style="min-height: 420px;">
+
+        <!-- Outer glow ring -->
+        <div class="relative float-badge">
+          <div class="hero-ring ring-3d-wrapper">
+            <!-- Rotating 3D rings -->
+            <div class="ring-3d"></div>
+            <div class="ring-3d-2"></div>
+            <div class="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-indigo-500/30"
+                 style="box-shadow: 0 0 60px rgba(99,102,241,0.5), 0 0 120px rgba(99,102,241,0.2); position:relative; z-index:1;">
+              <img src="muneeb.jpeg" alt="Muneeb - Data Analyst"
+                   class="w-full h-full object-cover" style="object-position: center 20%;" />
+            </div>
+          </div>
+
+          <!-- Floating badge: Power BI -->
+          <div class="float-badge-2 absolute -top-4 -right-8 glass-card rounded-xl px-4 py-2.5 flex items-center gap-2 shadow-lg"
+               style="border-color: rgba(99,102,241,0.4);">
+            <i class="fa-solid fa-chart-bar text-indigo-400 text-lg"></i>
+            <span class="text-white font-semibold text-sm">Power BI</span>
+          </div>
+
+          <!-- Floating badge: Python -->
+          <div class="float-badge-3 absolute -bottom-4 -left-8 glass-card rounded-xl px-4 py-2.5 flex items-center gap-2 shadow-lg"
+               style="border-color: rgba(6,182,212,0.4);">
+            <i class="fa-brands fa-python text-cyan-400 text-lg"></i>
+            <span class="text-white font-semibold text-sm">Python</span>
+          </div>
+
+          <!-- Floating badge: SQL -->
+          <div class="float-badge absolute top-1/2 -right-16 glass-card rounded-xl px-4 py-2.5 flex items-center gap-2 shadow-lg"
+               style="border-color: rgba(139,92,246,0.4); animation-delay: 1s;">
+            <i class="fa-solid fa-database text-purple-400 text-lg"></i>
+            <span class="text-white font-semibold text-sm">SQL</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500">
+    <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-8 bg-gradient-to-b from-slate-500 to-transparent"></div>
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     ABOUT
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="about" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">Who I Am</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        About <span class="gradient-text">Me</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left: Bio + Info cards -->
+      <div class="fade-in-section">
+        <p class="text-slate-300 text-base leading-relaxed mb-5">
+          I'm <strong class="text-white">Muneeb</strong>, a dedicated Data Analyst with a passion for uncovering
+          hidden patterns in data and translating them into actionable business insights. With a strong foundation
+          in Computer Science and hands-on experience across multiple industries, I bridge the gap between raw
+          data and strategic decision-making.
+        </p>
+        <p class="text-slate-300 text-base leading-relaxed mb-5">
+          My toolkit spans the full data analytics pipeline â€” from data wrangling with Python and SQL, to
+          building interactive dashboards in Power BI and Tableau. I thrive on solving complex problems and
+          communicating findings in a way that resonates with both technical and non-technical stakeholders.
+        </p>
+        <p class="text-slate-300 text-base leading-relaxed mb-8">
+          When I'm not diving into datasets, I'm exploring new analytical techniques, contributing to open-source
+          projects, and continuously expanding my knowledge in machine learning and statistical modeling.
+        </p>
+
+        <!-- Info cards grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(99,102,241,0.2);">
+              <i class="fa-solid fa-location-dot text-indigo-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs font-medium">Location</div>
+              <div class="text-white font-semibold text-sm">Pakistan</div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(139,92,246,0.2);">
+              <i class="fa-solid fa-graduation-cap text-purple-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs font-medium">Degree</div>
+              <div class="text-white font-semibold text-sm">BS Computer Science</div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(16,185,129,0.2);">
+              <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs font-medium">Status</div>
+              <div class="text-emerald-400 font-semibold text-sm flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                Open to Work
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(6,182,212,0.2);">
+              <i class="fa-solid fa-language text-cyan-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs font-medium">Languages</div>
+              <div class="text-white font-semibold text-sm">English, Urdu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Progress bars + Radar chart -->
+      <div class="fade-in-section">
+        <h3 class="text-xl font-bold text-white mb-6">Skills Overview</h3>
+
+        <!-- Progress bars -->
+        <div class="space-y-5 mb-10" id="progressBars">
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-300 font-medium text-sm flex items-center gap-2">
+                <i class="fa-brands fa-python text-indigo-400"></i> Python
+              </span>
+              <span class="text-indigo-400 font-bold text-sm">85%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-700/60">
+              <div class="progress-bar" data-width="85"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-300 font-medium text-sm flex items-center gap-2">
+                <i class="fa-solid fa-database text-purple-400"></i> SQL
+              </span>
+              <span class="text-purple-400 font-bold text-sm">90%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-700/60">
+              <div class="progress-bar" data-width="90"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-300 font-medium text-sm flex items-center gap-2">
+                <i class="fa-solid fa-chart-bar text-cyan-400"></i> Power BI
+              </span>
+              <span class="text-cyan-400 font-bold text-sm">80%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-700/60">
+              <div class="progress-bar" data-width="80"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-300 font-medium text-sm flex items-center gap-2">
+                <i class="fa-solid fa-table text-indigo-400"></i> Excel / Tableau
+              </span>
+              <span class="text-indigo-400 font-bold text-sm">88%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-700/60">
+              <div class="progress-bar" data-width="88"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-300 font-medium text-sm flex items-center gap-2">
+                <i class="fa-solid fa-comments text-purple-400"></i> Data Storytelling
+              </span>
+              <span class="text-purple-400 font-bold text-sm">92%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-700/60">
+              <div class="progress-bar" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar chart -->
+        <div class="glass-card rounded-2xl p-6">
+          <h4 class="text-white font-semibold text-sm mb-4 text-center">Skill Dimensions</h4>
+          <div style="max-height: 260px; display: flex; justify-content: center;">
+            <canvas id="radarChart" style="max-width: 280px;"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     SKILLS
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="skills" class="py-24 relative" style="background: rgba(15,23,42,0.6);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">What I Know</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        My <span class="gradient-text">Skills</span>
+      </h2>
+    </div>
+
+    <!-- 4 skill cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 fade-in-section">
+
+      <!-- Programming -->
+      <div class="glass-card tilt-card shimmer rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+             style="background: rgba(99,102,241,0.2);">
+          <i class="fa-solid fa-code text-indigo-400 text-xl"></i>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-4">Programming</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">Python</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-empty"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">SQL</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">R Basic</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-empty"></span>
+              <span class="w-3 h-3 rounded-full dot-empty"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualization -->
+      <div class="glass-card tilt-card shimmer rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+             style="background: rgba(139,92,246,0.2);">
+          <i class="fa-solid fa-chart-pie text-purple-400 text-xl"></i>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-4">Visualization</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">Power BI</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-empty"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">Tableau</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-empty"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300 text-sm font-medium">Excel</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+              <span class="w-3 h-3 rounded-full dot-filled"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools & Tech -->
+      <div class="glass-card tilt-card shimmer rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+             style="background: rgba(6,182,212,0.2);">
+          <i class="fa-solid fa-wrench text-cyan-400 text-xl"></i>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-4">Tools &amp; Tech</h3>
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-cyan-400 text-xs w-4"></i> Pandas / NumPy
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-cyan-400 text-xs w-4"></i> Matplotlib / Seaborn
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-cyan-400 text-xs w-4"></i> Git / GitHub
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-cyan-400 text-xs w-4"></i> Jupyter Notebook
+          </div>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="glass-card tilt-card shimmer rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+             style="background: rgba(16,185,129,0.2);">
+          <i class="fa-solid fa-brain text-emerald-400 text-xl"></i>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-4">Soft Skills</h3>
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-emerald-400 text-xs w-4"></i> Analytical Thinking
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-emerald-400 text-xs w-4"></i> Problem Solving
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-emerald-400 text-xs w-4"></i> Communication
+          </div>
+          <div class="flex items-center gap-2 text-slate-300 text-sm">
+            <i class="fa-solid fa-check text-emerald-400 text-xs w-4"></i> Team Collaboration
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tech tag pills -->
+    <div class="fade-in-section text-center">
+      <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-widest mb-6">Technologies &amp; Tools</h3>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Python</span>
+        <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">SQL</span>
+        <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Power BI</span>
+        <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Tableau</span>
+        <span class="tag-pill" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Excel</span>
+        <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">Pandas</span>
+        <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">NumPy</span>
+        <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Matplotlib</span>
+        <span class="tag-pill" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">Seaborn</span>
+        <span class="tag-pill" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);">Plotly</span>
+        <span class="tag-pill" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Jupyter</span>
+        <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">Git</span>
+        <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">GitHub</span>
+        <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">R</span>
+        <span class="tag-pill" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">Statistics</span>
+        <span class="tag-pill" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);">Machine Learning</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     PROJECTS
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="projects" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">What I've Built</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+      <p class="text-slate-400 mt-4 max-w-xl mx-auto">Real-world data problems solved with analytical thinking and modern tools.</p>
+    </div>
+
+    <!-- Projects grid -->
+    <div class="grid md:grid-cols-2 gap-8 fade-in-section">
+
+      <!-- Project A: Sales Data Analysis -->
+      <div class="glass-card project-glow rounded-2xl overflow-hidden project-card-a">
+        <div class="p-6">
+          <!-- Header -->
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                 style="background: rgba(99,102,241,0.2);">
+              <i class="fa-solid fa-chart-line text-indigo-400 text-xl"></i>
+            </div>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Dashboard</span>
+          </div>
+
+          <h3 class="text-white font-bold text-xl mb-2">Sales Data Analysis Dashboard</h3>
+
+          <!-- Problem -->
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Problem</span>
+            <p class="text-slate-400 text-sm mt-1">A retail chain needed comprehensive sales insights to identify revenue opportunities and optimize inventory management across 12 store locations.</p>
+          </div>
+
+          <!-- Tools -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Python</span>
+            <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Power BI</span>
+            <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">SQL</span>
+          </div>
+
+          <!-- Process -->
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Process</span>
+            <p class="text-slate-400 text-sm mt-1">Cleaned and processed 50,000+ rows of transactional data, engineered KPI metrics, and built an interactive Power BI dashboard with drill-through capabilities.</p>
+          </div>
+
+          <!-- Results -->
+          <div class="space-y-1.5 mb-5">
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
+              23% revenue increase opportunity identified
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
+              Reduced manual reporting time by 60%
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
+              Real-time KPI monitoring for 5 departments
+            </div>
+          </div>
+
+          <button class="w-full py-2.5 rounded-xl text-sm font-semibold text-indigo-400 border border-indigo-500/40 hover:bg-indigo-500/10 transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>View Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Project B: Customer Segmentation -->
+      <div class="glass-card project-glow rounded-2xl overflow-hidden project-card-b">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                 style="background: rgba(139,92,246,0.2);">
+              <i class="fa-solid fa-users text-purple-400 text-xl"></i>
+            </div>
+            <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">ML / Clustering</span>
+          </div>
+
+          <h3 class="text-white font-bold text-xl mb-2">Customer Segmentation Analysis</h3>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Problem</span>
+            <p class="text-slate-400 text-sm mt-1">An e-commerce platform needed to understand distinct customer groups to personalize marketing campaigns and improve retention strategies.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Python</span>
+            <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">K-Means</span>
+            <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Pandas</span>
+            <span class="tag-pill" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">Seaborn</span>
+          </div>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Process</span>
+            <p class="text-slate-400 text-sm mt-1">Performed RFM (Recency, Frequency, Monetary) analysis on 80k+ customer records, applied K-Means clustering, and visualized segment profiles with Seaborn.</p>
+          </div>
+
+          <div class="space-y-1.5 mb-5">
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-purple-400 text-xs"></i>
+              4 distinct customer segments identified
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-purple-400 text-xs"></i>
+              18% marketing ROI improvement achieved
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-purple-400 text-xs"></i>
+              Personalized campaign strategy delivered
+            </div>
+          </div>
+
+          <button class="w-full py-2.5 rounded-xl text-sm font-semibold text-purple-400 border border-purple-500/40 hover:bg-purple-500/10 transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>View Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Project C: COVID-19 -->
+      <div class="glass-card project-glow rounded-2xl overflow-hidden project-card-c">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                 style="background: rgba(6,182,212,0.2);">
+              <i class="fa-solid fa-virus text-cyan-400 text-xl"></i>
+            </div>
+            <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Time-Series</span>
+          </div>
+
+          <h3 class="text-white font-bold text-xl mb-2">COVID-19 Data Trends Analysis</h3>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Problem</span>
+            <p class="text-slate-400 text-sm mt-1">Public health researchers needed an interactive tool to visualize pandemic spread patterns and compare infection trajectories across multiple countries.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag-pill" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">Python</span>
+            <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Matplotlib</span>
+            <span class="tag-pill" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);">Plotly</span>
+          </div>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Process</span>
+            <p class="text-slate-400 text-sm mt-1">Cleaned and normalized WHO dataset, performed time-series decomposition, built interactive Plotly visualizations with rolling averages and trend lines.</p>
+          </div>
+
+          <div class="space-y-1.5 mb-5">
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>
+              Interactive dashboard comparing 6 countries
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>
+              Wave pattern identification with annotations
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>
+              Vaccination impact correlation analysis
+            </div>
+          </div>
+
+          <button class="w-full py-2.5 rounded-xl text-sm font-semibold text-cyan-400 border border-cyan-500/40 hover:bg-cyan-500/10 transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>View Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Project D: E-commerce Revenue -->
+      <div class="glass-card project-glow rounded-2xl overflow-hidden project-card-d">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                 style="background: rgba(16,185,129,0.2);">
+              <i class="fa-solid fa-cart-shopping text-emerald-400 text-xl"></i>
+            </div>
+            <span class="tag-pill" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Funnel Analysis</span>
+          </div>
+
+          <h3 class="text-white font-bold text-xl mb-2">E-commerce Revenue Insights</h3>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Problem</span>
+            <p class="text-slate-400 text-sm mt-1">An online retailer experiencing declining revenue needed root cause analysis to identify where customers were dropping off in the purchase funnel.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag-pill" style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">SQL</span>
+            <span class="tag-pill" style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">Tableau</span>
+            <span class="tag-pill" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Excel</span>
+          </div>
+
+          <div class="mb-4">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Process</span>
+            <p class="text-slate-400 text-sm mt-1">Conducted funnel analysis and cohort analysis using SQL queries on 200k+ transactions, built Tableau dashboards to visualize conversion rates at each stage.</p>
+          </div>
+
+          <div class="space-y-1.5 mb-5">
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+              3 critical drop-off points identified
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+              31% conversion rate improvement achieved
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+              Cohort retention analysis for 12 months
+            </div>
+          </div>
+
+          <button class="w-full py-2.5 rounded-xl text-sm font-semibold text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/10 transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>View Project
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     EXPERIENCE
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="experience" class="py-24 relative" style="background: rgba(15,23,42,0.6);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">My Journey</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        Work <span class="gradient-text">Experience</span>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="max-w-3xl mx-auto fade-in-section">
+      <div class="relative pl-12">
+        <!-- Vertical line -->
+        <div class="timeline-line"></div>
+
+        <!-- Entry 1 -->
+        <div class="relative mb-10">
+          <!-- Dot -->
+          <div class="absolute -left-12 top-1 w-10 h-10 rounded-full flex items-center justify-center border-2 border-indigo-500"
+               style="background: rgba(99,102,241,0.2);">
+            <i class="fa-solid fa-briefcase text-indigo-400 text-sm"></i>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-white font-bold text-lg">Data Analysis Intern</h3>
+                <p class="text-indigo-400 font-semibold text-sm">TechSolutions Pvt Ltd</p>
+              </div>
+              <span class="tag-pill self-start sm:self-auto"
+                    style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">
+                <i class="fa-regular fa-calendar mr-1"></i>Jan 2024 â€“ Jun 2024
+              </span>
+            </div>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Analyzed customer behavior data from 100k+ records to identify purchasing patterns and churn indicators.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Built interactive Power BI dashboards for executive reporting, consolidating data from 5 different sources.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Reduced weekly reporting time by <strong class="text-indigo-400">40%</strong> through automated Python scripts and scheduled refreshes.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="relative mb-10">
+          <div class="absolute -left-12 top-1 w-10 h-10 rounded-full flex items-center justify-center border-2 border-purple-500"
+               style="background: rgba(139,92,246,0.2);">
+            <i class="fa-solid fa-laptop-code text-purple-400 text-sm"></i>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-white font-bold text-lg">Freelance Data Analyst</h3>
+                <p class="text-purple-400 font-semibold text-sm">Upwork / Fiverr</p>
+              </div>
+              <span class="tag-pill self-start sm:self-auto"
+                    style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">
+                <i class="fa-regular fa-calendar mr-1"></i>2023 â€“ Present
+              </span>
+            </div>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-purple-400 text-xs mt-1 flex-shrink-0"></i>
+                Delivered data analysis solutions for <strong class="text-purple-400">10+ clients</strong> across retail, healthcare, and finance sectors.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-purple-400 text-xs mt-1 flex-shrink-0"></i>
+                Completed projects including sales trend analysis, inventory optimization, and customer segmentation.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-purple-400 text-xs mt-1 flex-shrink-0"></i>
+                Maintained 5-star ratings with consistent on-time delivery and clear data storytelling reports.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="relative">
+          <div class="absolute -left-12 top-1 w-10 h-10 rounded-full flex items-center justify-center border-2 border-cyan-500"
+               style="background: rgba(6,182,212,0.2);">
+            <i class="fa-solid fa-flask text-cyan-400 text-sm"></i>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-white font-bold text-lg">Data Research Assistant</h3>
+                <p class="text-cyan-400 font-semibold text-sm">University Research Lab</p>
+              </div>
+              <span class="tag-pill self-start sm:self-auto"
+                    style="background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3);">
+                <i class="fa-regular fa-calendar mr-1"></i>2022 â€“ 2023
+              </span>
+            </div>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-cyan-400 text-xs mt-1 flex-shrink-0"></i>
+                Assisted faculty in academic data collection, cleaning, and preprocessing for research publications.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-cyan-400 text-xs mt-1 flex-shrink-0"></i>
+                Performed statistical analysis using R and Python, including hypothesis testing and regression modeling.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-cyan-400 text-xs mt-1 flex-shrink-0"></i>
+                Co-authored data methodology sections for 2 research papers submitted to peer-reviewed journals.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+
+        <!-- Entry 4: A+ School System -->
+        <div class="relative mt-10">
+          <div class="absolute -left-12 top-1 w-10 h-10 rounded-full flex items-center justify-center border-2 border-indigo-400"
+               style="background: rgba(99,102,241,0.2);">
+            <i class="fa-solid fa-school text-indigo-400 text-sm"></i>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-white font-bold text-lg">Data Entry Manager</h3>
+                <p class="text-indigo-400 font-semibold text-sm">A+ School System</p>
+              </div>
+              <span class="tag-pill self-start sm:self-auto"
+                    style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3);">
+                <i class="fa-regular fa-calendar mr-1"></i>2023 &ndash; 2024
+              </span>
+            </div>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Managed and maintained accurate student, staff, and academic records across multiple departments.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Streamlined data entry workflows using Excel, reducing data processing time by <strong class="text-indigo-400">35%</strong>.
+              </li>
+              <li class="flex items-start gap-2 text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-dot text-indigo-400 text-xs mt-1 flex-shrink-0"></i>
+                Generated monthly performance and attendance reports for school administration to support decision-making.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     EDUCATION
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="education" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">Academic Background</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        Education &amp; <span class="gradient-text">Certifications</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto fade-in-section">
+
+      <!-- Degree card -->
+      <div class="glass-card rounded-2xl p-8" style="border-top: 3px solid #6366f1;">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
+               style="background: rgba(99,102,241,0.2);">
+            <i class="fa-solid fa-graduation-cap text-indigo-400 text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-xl">BS Computer Science</h3>
+            <p class="text-indigo-400 font-semibold text-sm">University of Gujrat</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 mb-5">
+          <i class="fa-regular fa-calendar text-slate-500 text-sm"></i>
+          <span class="text-slate-400 text-sm font-medium">2023 â€“ 2027</span>
+          <span class="ml-auto tag-pill" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Graduated</span>
+        </div>
+
+        <div>
+          <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-3">Relevant Coursework</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Data Structures</span>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Database Systems</span>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Statistics</span>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Machine Learning</span>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Data Mining</span>
+            <span class="tag-pill" style="background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.2);">Algorithms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications card -->
+      <div class="glass-card rounded-2xl p-8" style="border-top: 3px solid #8b5cf6;">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
+               style="background: rgba(139,92,246,0.2);">
+            <i class="fa-solid fa-certificate text-purple-400 text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-xl">Certifications</h3>
+            <p class="text-purple-400 font-semibold text-sm">Professional Development</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="flex items-start gap-3 p-3 rounded-xl" style="background: rgba(99,102,241,0.08);">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(99,102,241,0.2);">
+              <i class="fa-brands fa-google text-indigo-400 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Google Data Analytics Certificate</p>
+              <p class="text-slate-400 text-xs mt-0.5">Google / Coursera Â· 2024</p>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-400 ml-auto mt-0.5 flex-shrink-0"></i>
+          </div>
+
+          <div class="flex items-start gap-3 p-3 rounded-xl" style="background: rgba(139,92,246,0.08);">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(139,92,246,0.2);">
+              <i class="fa-brands fa-microsoft text-purple-400 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Microsoft Power BI Data Analyst</p>
+              <p class="text-slate-400 text-xs mt-0.5">Microsoft Â· 2024</p>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-400 ml-auto mt-0.5 flex-shrink-0"></i>
+          </div>
+
+          <div class="flex items-start gap-3 p-3 rounded-xl" style="background: rgba(6,182,212,0.08);">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(6,182,212,0.2);">
+              <i class="fa-brands fa-python text-cyan-400 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Python for Data Science</p>
+              <p class="text-slate-400 text-xs mt-0.5">Coursera Â· IBM Â· 2025</p>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-400 ml-auto mt-0.5 flex-shrink-0"></i>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     CONTACT
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section id="contact" class="py-24 relative" style="background: rgba(15,23,42,0.6);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 fade-in-section">
+      <div class="section-label">Let's Connect</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white">
+        Get In <span class="gradient-text">Touch</span>
+      </h2>
+      <p class="text-slate-400 mt-4 max-w-xl mx-auto">Have a project in mind or want to discuss data opportunities? I'd love to hear from you.</p>
+    </div>
+
+    <!-- Gradient border wrapper -->
+    <div class="gradient-border max-w-5xl mx-auto fade-in-section">
+      <div class="rounded-2xl p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-12">
+
+          <!-- Left: Contact info -->
+          <div>
+            <h3 class="text-white font-bold text-2xl mb-2">Contact Information</h3>
+            <p class="text-slate-400 text-sm mb-8">Feel free to reach out through any of these channels. I typically respond within 24 hours.</p>
+
+            <div class="space-y-5 mb-8">
+
+              <a href="mailto:abdulmuneebm201@gmail.com"
+                 class="flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all group-hover:scale-110"
+                     style="background: rgba(99,102,241,0.2);">
+                  <i class="fa-solid fa-envelope text-indigo-400 text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Email</p>
+                  <p class="text-white font-semibold text-sm group-hover:text-indigo-400 transition-colors">abdulmuneebm201@gmail.com</p>
+                </div>
+              </a>
+
+              <a href="https://linkedin.com/in/abdul-muneeb-4b0b28389" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all group-hover:scale-110"
+                     style="background: rgba(6,182,212,0.2);">
+                  <i class="fa-brands fa-linkedin text-cyan-400 text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">LinkedIn</p>
+                  <p class="text-white font-semibold text-sm group-hover:text-cyan-400 transition-colors">linkedin.com/in/abdul-muneeb-4b0b28389</p>
+                </div>
+              </a>
+
+              <a href="https://github.com/Muneeb-122" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all group-hover:scale-110"
+                     style="background: rgba(139,92,246,0.2);">
+                  <i class="fa-brands fa-github text-purple-400 text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">GitHub</p>
+                  <p class="text-white font-semibold text-sm group-hover:text-purple-400 transition-colors">github.com/Muneeb-122</p>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- Social icons row -->
+            <div class="flex gap-3">
+              <a href="mailto:abdulmuneebm201@gmail.com"
+                 class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all hover:scale-110"
+                 style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);"
+                 aria-label="Email">
+                <i class="fa-solid fa-envelope text-sm"></i>
+              </a>
+              <a href="https://linkedin.com/in/abdul-muneeb-4b0b28389" target="_blank" rel="noopener noreferrer"
+                 class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all hover:scale-110"
+                 style="background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3);"
+                 aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin text-sm"></i>
+              </a>
+              <a href="https://github.com/Muneeb-122" target="_blank" rel="noopener noreferrer"
+                 class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all hover:scale-110"
+                 style="background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3);"
+                 aria-label="GitHub">
+                <i class="fa-brands fa-github text-sm"></i>
+              </a>
+              <a href="#"
+                 class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all hover:scale-110"
+                 style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);"
+                 aria-label="Twitter">
+                <i class="fa-brands fa-x-twitter text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Contact form -->
+          <div>
+            <form id="contactForm" class="space-y-5">
+
+              <!-- Web3Forms: sends directly to abdulmuneebm201@gmail.com -->
+              <input type="hidden" name="access_key" value="442b4c74-02f4-47a5-b65f-66424ba955a0" />
+              <input type="hidden" name="subject" value="New Portfolio Contact Message" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+              <div>
+                <label for="name" class="block text-slate-300 text-sm font-medium mb-2">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe"
+                       class="form-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm transition-all"
+                       style="background: rgba(15,23,42,0.8); border: 1px solid rgba(99,102,241,0.2);" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-slate-300 text-sm font-medium mb-2">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com"
+                       class="form-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm transition-all"
+                       style="background: rgba(15,23,42,0.8); border: 1px solid rgba(99,102,241,0.2);" />
+              </div>
+
+              <div>
+                <label for="message" class="block text-slate-300 text-sm font-medium mb-2">Message</label>
+                <textarea id="message" name="message" required rows="5"
+                          placeholder="Tell me about your project or opportunity..."
+                          class="form-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm transition-all resize-none"
+                          style="background: rgba(15,23,42,0.8); border: 1px solid rgba(99,102,241,0.2);"></textarea>
+              </div>
+
+              <button type="submit" id="submitBtn"
+                      class="w-full py-3.5 rounded-xl font-semibold text-white text-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex items-center justify-center gap-2"
+                      style="background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 4px 20px rgba(99,102,241,0.3);">
+                <i class="fa-solid fa-paper-plane"></i>
+                Send Message
+              </button>
+
+              <!-- Success -->
+              <div id="formSuccess" class="hidden text-center py-3 rounded-xl text-emerald-400 font-semibold text-sm"
+                   style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);">
+                <i class="fa-solid fa-circle-check mr-2"></i>Message sent! I'll get back to you soon.
+              </div>
+
+              <!-- Error -->
+              <div id="formError" class="hidden text-center py-3 rounded-xl text-red-400 font-semibold text-sm"
+                   style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);">
+                <i class="fa-solid fa-circle-exclamation mr-2"></i>Something went wrong. Please try again.
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     FOOTER
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<footer class="py-10 border-t" style="border-color: rgba(99,102,241,0.15); background: #0a1120;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <!-- Logo + copyright -->
+      <div class="text-center md:text-left">
+        <div class="text-2xl font-black gradient-text mb-1">Muneeb.</div>
+        <p class="text-slate-500 text-sm">
+          &copy; <span id="year"></span> Muneeb. All rights reserved.
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="#about"      class="text-slate-500 hover:text-indigo-400 transition-colors text-sm">About</a>
+        <a href="#skills"     class="text-slate-500 hover:text-indigo-400 transition-colors text-sm">Skills</a>
+        <a href="#projects"   class="text-slate-500 hover:text-indigo-400 transition-colors text-sm">Projects</a>
+        <a href="#experience" class="text-slate-500 hover:text-indigo-400 transition-colors text-sm">Experience</a>
+        <a href="#contact"    class="text-slate-500 hover:text-indigo-400 transition-colors text-sm">Contact</a>
+      </div>
+
+      <!-- Social icons -->
+      <div class="flex gap-3">
+        <a href="mailto:abdulmuneebm201@gmail.com"
+           class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-indigo-400 transition-all hover:scale-110"
+           style="background: rgba(99,102,241,0.1);" aria-label="Email">
+          <i class="fa-solid fa-envelope text-sm"></i>
+        </a>
+        <a href="www.linkedin.com/in/abdul-muneeb-4b0b28389" target="_blank" rel="noopener noreferrer"
+           class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-cyan-400 transition-all hover:scale-110"
+           style="background: rgba(6,182,212,0.1);" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin text-sm"></i>
+        </a>
+        <a href="https://github.com/Muneeb-122" target="_blank" rel="noopener noreferrer"
+           class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-purple-400 transition-all hover:scale-110"
+           style="background: rgba(139,92,246,0.1);" aria-label="GitHub">
+          <i class="fa-brands fa-github text-sm"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     JAVASCRIPT
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<script>
+  // â”€â”€ Year â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // â”€â”€ Navbar scroll effect â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('navbar-glass');
+    } else {
+      navbar.classList.remove('navbar-glass');
+    }
+  });
+
+  // â”€â”€ Mobile menu toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const menuBtn    = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIcon   = menuBtn.querySelector('i');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuIcon.className = isOpen ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+  });
+
+  // Close mobile menu when a link is clicked
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuIcon.className = 'fa-solid fa-bars text-xl';
+    });
+  });
+
+  // â”€â”€ Scroll-triggered fade-in â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in-section').forEach(el => {
+    fadeObserver.observe(el);
+  });
+
+  // â”€â”€ Skill progress bars (animate on scroll) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  let barsAnimated = false;
+  const progressSection = document.getElementById('progressBars');
+
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !barsAnimated) {
+        barsAnimated = true;
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+          const targetWidth = bar.getAttribute('data-width');
+          // Small delay to let the section fade in first
+          setTimeout(() => {
+            bar.style.width = targetWidth + '%';
+          }, 300);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (progressSection) barObserver.observe(progressSection);
+
+  // â”€â”€ Radar Chart â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const radarCtx = document.getElementById('radarChart');
+  if (radarCtx) {
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Python', 'SQL', 'Visualization', 'Statistics', 'Communication', 'Problem Solving'],
+        datasets: [{
+          label: 'Skill Level',
+          data: [85, 90, 84, 80, 92, 88],
+          backgroundColor: 'rgba(99, 102, 241, 0.15)',
+          borderColor: '#6366f1',
+          borderWidth: 2,
+          pointBackgroundColor: '#8b5cf6',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          pointHoverBackgroundColor: '#06b6d4',
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(30,41,59,0.95)',
+            borderColor: 'rgba(99,102,241,0.4)',
+            borderWidth: 1,
+            titleColor: '#e2e8f0',
+            bodyColor: '#94a3b8',
+            padding: 10,
+            callbacks: {
+              label: ctx => ` ${ctx.raw}%`
+            }
+          }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: {
+              stepSize: 25,
+              display: false,
+            },
+            grid: {
+              color: 'rgba(99,102,241,0.15)',
+            },
+            angleLines: {
+              color: 'rgba(99,102,241,0.15)',
+            },
+            pointLabels: {
+              color: '#94a3b8',
+              font: { size: 11, family: 'Inter', weight: '500' },
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // â”€â”€ Contact form handler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Contact Form → Web3Forms (sends to abdulmuneebm201@gmail.com) ──
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn     = document.getElementById('submitBtn');
+      const success = document.getElementById('formSuccess');
+      const errorEl = document.getElementById('formError');
+
+      // Loading state
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Sending...';
+      success.classList.add('hidden');
+      errorEl.classList.add('hidden');
+
+      const formData = new FormData(contactForm);
+      const object   = Object.fromEntries(formData);
+
+      try {
+        const res  = await fetch('https://api.web3forms.com/submit', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body:    JSON.stringify(object)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          btn.style.display = 'none';
+          success.classList.remove('hidden');
+          contactForm.reset();
+          setTimeout(() => {
+            btn.style.display = 'flex';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i>Send Message';
+            success.classList.add('hidden');
+          }, 5000);
+        } else {
+          throw new Error(data.message || 'Failed');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i>Send Message';
+        errorEl.classList.remove('hidden');
+        console.error('Form error:', err);
+      }
+    });
+  }
+
+  // â”€â”€ Smooth scroll for anchor links â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80; // navbar height
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── 3D Tilt effect on skill cards ───────────────────────────
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect    = card.getBoundingClientRect();
+      const x       = e.clientX - rect.left;
+      const y       = e.clientY - rect.top;
+      const cx      = rect.width  / 2;
+      const cy      = rect.height / 2;
+      const rotateX = ((y - cy) / cy) * -12;
+      const rotateY = ((x - cx) / cx) *  12;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04,1.04,1.04)`;
+      card.style.boxShadow = `${-rotateY * 2}px ${rotateX * 2}px 40px rgba(99,102,241,0.3)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      card.style.boxShadow = '';
+    });
+  });
+
+  // ── 3D Tilt on project cards ──────────────────────────────
+  document.querySelectorAll('.project-glow').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect    = card.getBoundingClientRect();
+      const x       = e.clientX - rect.left;
+      const y       = e.clientY - rect.top;
+      const cx      = rect.width  / 2;
+      const cy      = rect.height / 2;
+      const rotateX = ((y - cy) / cy) * -6;
+      const rotateY = ((x - cx) / cx) *  6;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // ── Animated stat counters ────────────────────────────────
+  let statsAnimated = false;
+  const heroSection = document.getElementById('hero');
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        document.querySelectorAll('.stat-count').forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'));
+          let current = 0;
+          const step = Math.ceil(target / 30);
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = current + '+';
+          }, 50);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  if (heroSection) statsObserver.observe(heroSection);
+
+  // â”€â”€ Active nav link highlight on scroll â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.remove('text-indigo-400');
+          link.classList.add('text-slate-300');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.remove('text-slate-300');
+            link.classList.add('text-indigo-400');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(section => sectionObserver.observe(section));
+</script>
+
+</body>
+</html>
+
